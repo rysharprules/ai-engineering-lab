@@ -21,6 +21,16 @@ song-embeddings = [
     "gensim>=4.3.3,<5",
 ]
 
+text-clustering = [
+    "bertopic>=0.16,<1",
+    "datasets>=3,<5",
+    "hdbscan>=0.8.40,<1",
+    "matplotlib>=3.9,<4",
+    "numpy>=1.26,<3",
+    "sentence-transformers>=3,<6",
+    "umap-learn>=0.5.7,<1",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

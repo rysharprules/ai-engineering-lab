@@ -17,7 +17,7 @@ The exercises share the same downloaded dataset and cached document embeddings. 
 
 ## Setup
 
-Complete the [shared project setup](../../../../README.md#shared-setup), including a suitable PyTorch installation, then install this experiment's optional dependencies from the repository root:
+Complete the [shared project setup](../../../README.md#shared-setup), including a suitable PyTorch installation, then install this experiment's optional dependencies from the repository root:
 
 ```bash
 python -m pip install -e ".[text-clustering]"

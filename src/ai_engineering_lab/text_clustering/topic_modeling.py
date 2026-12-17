@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
-
 from .data import DEFAULT_MODEL, default_cache_dir, load_arxiv_data, load_or_create_embeddings
 
 PROMPT = """I have a topic that contains the following documents:

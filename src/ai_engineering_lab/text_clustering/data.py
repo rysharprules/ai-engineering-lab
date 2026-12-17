@@ -5,7 +5,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import numpy as np
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import numpy as np
 
 DEFAULT_MODEL = "thenlper/gte-small"
 DATASET_ID = "maartengr/arxiv_nlp"
@@ -44,6 +47,8 @@ def load_or_create_embeddings(
     model_name: str = DEFAULT_MODEL,
 ) -> np.ndarray:
     """Create document embeddings once and reuse them across both exercises."""
+    import numpy as np
+
     cache_path = embedding_cache_path(limit, model_name)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
 

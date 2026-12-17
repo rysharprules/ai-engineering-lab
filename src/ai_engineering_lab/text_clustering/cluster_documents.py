@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-from collections import Counter
 from pathlib import Path
 
 from .data import DEFAULT_MODEL, default_cache_dir, load_arxiv_data, load_or_create_embeddings
@@ -49,13 +48,14 @@ def print_examples(
 def create_plot(embeddings, labels: list[int], output_path: Path) -> None:
     """Create a separate 2D UMAP projection for visual inspection only."""
     import matplotlib.pyplot as plt
+    import numpy as np
     from umap import UMAP
 
     print("\nCreating a separate 2D projection for the plot...")
     points = UMAP(
         n_components=2, min_dist=0.0, metric="cosine", random_state=42
     ).fit_transform(embeddings)
-    labels_array = __import__("numpy").asarray(labels)
+    labels_array = np.asarray(labels)
     outliers = labels_array == -1
     plt.figure(figsize=(12, 8))
     plt.scatter(points[outliers, 0], points[outliers, 1], c="grey", alpha=0.15, s=3)

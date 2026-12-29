@@ -21,6 +21,11 @@ song-embeddings = [
     "gensim>=4.3.3,<5",
 ]
 
+prompt-engineering = [
+    "outlines>=1.3,<2",
+    "pydantic>=2,<3",
+]
+
 text-clustering = [
     "bertopic>=0.16,<1",
     "datasets>=3,<5",

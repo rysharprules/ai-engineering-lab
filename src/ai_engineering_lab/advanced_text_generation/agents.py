@@ -8,25 +8,9 @@ from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
 
+from .helpers import convert_usd_to_eur, lookup_demo_price
+
 DEFAULT_MODEL = "qwen3:4b"
-DEMO_PRICES_USD = {"macbook pro": 2249.00, "wireless headphones": 199.00}
-
-
-def lookup_demo_price(product_name: str) -> dict[str, str | float]:
-    """Return a price from a tiny fixed demonstration catalogue, not live pricing."""
-    key = product_name.strip().lower()
-    if key not in DEMO_PRICES_USD:
-        raise ValueError(f"No demo price is available for {product_name!r}.")
-    return {"product": product_name, "price_usd": DEMO_PRICES_USD[key], "source": "static demo fixture"}
-
-
-def convert_usd_to_eur(amount_usd: float, eur_per_usd: float) -> str:
-    """Convert a USD amount using the exchange rate supplied by the caller."""
-    if amount_usd < 0 or eur_per_usd <= 0:
-        raise ValueError("amount_usd must be non-negative and eur_per_usd must be positive")
-    return f"USD {amount_usd:,.2f} = EUR {amount_usd * eur_per_usd:,.2f} (rate: {eur_per_usd} EUR per USD)"
-
-
 @tool
 def product_price(product_name: str) -> str:
     """Look up a product's price in the fixed demo catalogue. This is not live pricing."""
@@ -67,7 +51,7 @@ def run(model_name: str) -> None:
         checkpointer=InMemorySaver(),
     )
     config = {"configurable": {"thread_id": "chapter-7-demo"}}
-    print("\\n=== Agent with thread memory and tool use ===")
+    print("\n=== Agent with thread memory and tool use ===")
     first = agent.invoke(
         {"messages": [{"role": "user", "content": "My name is Maarten and I prefer prices in EUR. Please remember that."}]},
         config,
@@ -82,7 +66,7 @@ def run(model_name: str) -> None:
         config,
     )
     show_agent_trace(result["messages"])
-    print(f"\\nFinal answer: {result['messages'][-1].content}")
+    print(f"\nFinal answer: {result['messages'][-1].content}")
 
 
 def main() -> None:

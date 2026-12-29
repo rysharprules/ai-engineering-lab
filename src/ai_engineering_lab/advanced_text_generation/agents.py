@@ -11,6 +11,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from .helpers import convert_usd_to_eur, lookup_demo_price
 
 DEFAULT_MODEL = "qwen3:4b"
+
+
 @tool
 def product_price(product_name: str) -> str:
     """Look up a product's price in the fixed demo catalogue. This is not live pricing."""

@@ -8,7 +8,7 @@ A collection of hands-on Python experiments in AI engineering, organized by conc
 | --- | --- | --- |
 | Text generation | [First text generation](src/ai_engineering_lab/text_generation/README.md#first-text-generation) | Run a pretrained language model locally using Hugging Face Transformers. |
 | Embeddings | [Song embeddings and recommendations](src/ai_engineering_lab/song_embeddings/README.md) | Learn song vectors from playlist co-occurrence with Word2Vec and find similar songs. |
-| Unsupervised learning | [Text clustering and topic modelling](src/ai_engineering_lab/text_clustering/README.md) | Group research abstracts by semantic similarity, inspect outliers and discover topic representations with BERTopic. |
+| Unsupervised learning | [Text clustering and topic modelling](src/ai_engineering_lab/text_clustering/README.md) | Group research abstracts by semantic similarity, inspect outliers and discover topic representations with BERTopic. |\n| Prompt engineering | [Prompt engineering](src/ai_engineering_lab/prompt_engineering/README.md) | Compare prompt components, few-shot examples, prompt chaining, reasoning modes and structured output validation. |
 
 ## Shared setup
 

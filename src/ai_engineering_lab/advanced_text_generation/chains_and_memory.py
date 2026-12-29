@@ -1,7 +1,6 @@
 """Explore LangChain composition and conversation-memory strategies."""
 
 import argparse
-from collections.abc import Sequence
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from langchain_core.output_parsers import StrOutputParser
@@ -9,14 +8,9 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import RunnablePassthrough
 from langchain_ollama import ChatOllama
 
+from .helpers import last_n_turns
+
 DEFAULT_MODEL = "qwen3:4b"
-
-
-def last_n_turns(history: Sequence[BaseMessage], turns: int) -> list[BaseMessage]:
-    """Return at most the last N user/assistant exchanges."""
-    if turns < 0:
-        raise ValueError("turns must be zero or greater")
-    return list(history[-(turns * 2):]) if turns else []
 
 
 def format_history(history: Sequence[BaseMessage]) -> str:
@@ -25,7 +19,7 @@ def format_history(history: Sequence[BaseMessage]) -> str:
     for message in history:
         speaker = "Human" if isinstance(message, HumanMessage) else "Assistant"
         lines.append(f"{speaker}: {message.content}")
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def run_chains(model: ChatOllama) -> None:
@@ -36,20 +30,20 @@ def run_chains(model: ChatOllama) -> None:
          ("human", "Suggest an original story premise about: {topic}")]
     )
     simple_chain = simple_prompt | model | parser
-    print("\\n=== Single prompt chain ===")
+    print("\n=== Single prompt chain ===")
     print(simple_chain.invoke({"topic": "an abandoned lighthouse that receives messages from the future"}))
 
     title_prompt = ChatPromptTemplate.from_template(
         "Create a short, memorable title for a story based on this premise. "
-        "Return only the title.\\n\\nPremise: {summary}"
+        "Return only the title.\n\nPremise: {summary}"
     )
     character_prompt = ChatPromptTemplate.from_template(
-        "Describe the main character in two sentences.\\n"
-        "Story premise: {summary}\\nTitle: {title}"
+        "Describe the main character in two sentences.\n"
+        "Story premise: {summary}\nTitle: {title}"
     )
     story_prompt = ChatPromptTemplate.from_template(
-        "Write one concise paragraph for this story.\\n"
-        "Premise: {summary}\\nTitle: {title}\\nMain character: {character}"
+        "Write one concise paragraph for this story.\n"
+        "Premise: {summary}\nTitle: {title}\nMain character: {character}"
     )
     title_chain = title_prompt | model | parser
     character_chain = character_prompt | model | parser
@@ -59,12 +53,12 @@ def run_chains(model: ChatOllama) -> None:
         | RunnablePassthrough.assign(character=character_chain)
         | RunnablePassthrough.assign(story=story_text_chain)
     )
-    print("\\n=== Sequential chain: visible intermediate results ===")
+    print("\n=== Sequential chain: visible intermediate results ===")
     result = sequential_chain.invoke(
         {"summary": "A lighthouse keeper begins receiving letters written one day in the future."}
     )
     for key in ("title", "character", "story"):
-        print(f"\\n{key.title()}:\\n{result[key]}")
+        print(f"\n{key.title()}:\n{result[key]}")
 
 
 def run_memory(model: ChatOllama) -> None:
@@ -86,27 +80,27 @@ def run_memory(model: ChatOllama) -> None:
          MessagesPlaceholder("history"), ("human", "{question}")]
     )
     history_chain = history_prompt | model | parser
-    print("\\n=== Full conversation buffer ===")
+    print("\n=== Full conversation buffer ===")
     print(f"Context messages: {len(history)}")
     print(history_chain.invoke({"history": history, "question": question}))
 
     recent_history = last_n_turns(history, turns=2)
-    print("\\n=== Windowed buffer (last two exchanges) ===")
+    print("\n=== Windowed buffer (last two exchanges) ===")
     print(f"Context messages: {len(recent_history)}")
     print(history_chain.invoke({"history": recent_history, "question": question}))
 
     summary_prompt = ChatPromptTemplate.from_messages(
         [("system", "Summarise the conversation, preserving specific facts such as names, ages and preferences."),
-         ("human", "Conversation:\\n{transcript}\\n\\nReturn a concise factual summary.")]
+         ("human", "Conversation:\n{transcript}\n\nReturn a concise factual summary.")]
     )
     summary_chain = summary_prompt | model | parser
     summary = summary_chain.invoke({"transcript": format_history(history)})
     summary_answer_prompt = ChatPromptTemplate.from_messages(
-        [("system", "Answer using only this conversation summary. If a fact is absent, say so.\\nSummary: {summary}"),
+        [("system", "Answer using only this conversation summary. If a fact is absent, say so.\nSummary: {summary}"),
          ("human", "{question}")]
     )
     summary_answer_chain = summary_answer_prompt | model | parser
-    print("\\n=== Summary memory ===")
+    print("\n=== Summary memory ===")
     print(f"Summary ({len(summary)} characters): {summary}")
     print(summary_answer_chain.invoke({"summary": summary, "question": question}))
 

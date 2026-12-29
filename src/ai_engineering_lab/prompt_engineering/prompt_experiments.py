@@ -207,7 +207,7 @@ def run_generation(model: LocalChatModel) -> None:
         }
     ]
     for temperature in (0.2, 1.0):
-        print(f"\\n=== Temperature {temperature} (top_p=0.8, top_k=20) ===")
+        print(f"\n=== Temperature {temperature} (top_p=0.8, top_k=20) ===")
         print(
             model.generate(
                 messages,

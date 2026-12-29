@@ -1,20 +1,17 @@
-from langchain_core.messages import AIMessage, HumanMessage
-
-from ai_engineering_lab.advanced_text_generation.agents import convert_usd_to_eur, lookup_demo_price
-from ai_engineering_lab.advanced_text_generation.chains_and_memory import last_n_turns
+from ai_engineering_lab.advanced_text_generation.helpers import (
+    convert_usd_to_eur,
+    last_n_turns,
+    lookup_demo_price,
+)
 
 
 def test_last_n_turns_keeps_only_requested_exchange_count():
-    history = [HumanMessage(content="one"), AIMessage(content="one reply"),
-               HumanMessage(content="two"), AIMessage(content="two reply"),
-               HumanMessage(content="three"), AIMessage(content="three reply")]
-    assert [message.content for message in last_n_turns(history, 2)] == [
-        "two", "two reply", "three", "three reply"
-    ]
+    history = ["user one", "assistant one", "user two", "assistant two", "user three", "assistant three"]
+    assert last_n_turns(history, 2) == ["user two", "assistant two", "user three", "assistant three"]
 
 
 def test_last_n_turns_zero_returns_empty_history():
-    assert last_n_turns([HumanMessage(content="hello")], 0) == []
+    assert last_n_turns(["hello"], 0) == []
 
 
 def test_last_n_turns_rejects_negative_count():

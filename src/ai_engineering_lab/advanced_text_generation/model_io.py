@@ -12,7 +12,7 @@ QUANTIZATIONS = {"q4": "*Q4_0.gguf", "q8": "*Q8_0.gguf"}
 def run_quantization(label: str, filename: str, gpu_layers: int, context_size: int) -> None:
     from llama_cpp import Llama
 
-    print(f"\\n=== {label.upper()} quantisation ({filename}) ===")
+    print(f"\n=== {label.upper()} quantisation ({filename}) ===")
     started = time.perf_counter()
     model = Llama.from_pretrained(
         repo_id=REPO_ID, filename=filename, n_ctx=context_size,

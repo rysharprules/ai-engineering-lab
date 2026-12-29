@@ -36,6 +36,16 @@ text-clustering = [
     "umap-learn>=0.5.7,<1",
 ]
 
+chapter-7 = [
+    "langchain>=1.0,<2",
+    "langchain-ollama>=1.0,<2",
+    "langgraph>=1.0,<2",
+]
+
+chapter-7-gguf = [
+    "llama-cpp-python>=0.3.14,<1",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

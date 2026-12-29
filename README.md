@@ -10,6 +10,7 @@ A collection of hands-on Python experiments in AI engineering, organized by conc
 | Embeddings | [Song embeddings and recommendations](src/ai_engineering_lab/song_embeddings/README.md) | Learn song vectors from playlist co-occurrence with Word2Vec and find similar songs. |
 | Unsupervised learning | [Text clustering and topic modelling](src/ai_engineering_lab/text_clustering/README.md) | Group research abstracts by semantic similarity, inspect outliers and discover topic representations with BERTopic. |
 | Prompt engineering | [Prompt engineering](src/ai_engineering_lab/prompt_engineering/README.md) | Compare generation settings, prompt components, few-shot examples, prompt chaining, reasoning modes and structured output validation. |
+| Advanced text generation | [Chains, memory and agents](src/ai_engineering_lab/advanced_text_generation/README.md) | Explore LCEL chains, buffer/window/summary memory, GGUF quantisation and local tool-calling agents. |
 
 ## Shared setup
 
@@ -20,11 +21,11 @@ A collection of hands-on Python experiments in AI engineering, organized by conc
 
    ```powershell
    py -3.12 -m venv .venv
-   .\\.venv\\Scripts\\Activate.ps1
+   .\.venv\Scripts\Activate.ps1
    python -m pip install --upgrade pip
    ```
 
-   In **Git Bash**, use `source .venv/Scripts/activate` instead of the PowerShell activation command. If PowerShell blocks activation, configure PyCharm to use `.venv\\Scripts\\python.exe`, or invoke that interpreter directly.
+   In **Git Bash**, use `source .venv/Scripts/activate` instead of the PowerShell activation command. If PowerShell blocks activation, configure PyCharm to use `.venv\Scripts\python.exe`, or invoke that interpreter directly.
 
 5. For experiments that require it, install **PyTorch** for your hardware from the official [PyTorch installer selector](https://pytorch.org/get-started/locally/). Choose **Windows / Pip / Python / CPU** initially if unsure. For an NVIDIA CUDA-compatible GPU, use the selector's supported CUDA build instead. Check `nvidia-smi` to identify your card. E.g.,
    I used CUDA-enabled PyTorch build for NVIDIA GPU:

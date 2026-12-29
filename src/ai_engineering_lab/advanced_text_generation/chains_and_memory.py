@@ -1,6 +1,7 @@
 """Explore LangChain composition and conversation-memory strategies."""
 
 import argparse
+from collections.abc import Sequence
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from langchain_core.output_parsers import StrOutputParser

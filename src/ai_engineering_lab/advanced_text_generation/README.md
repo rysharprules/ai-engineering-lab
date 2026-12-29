@@ -103,7 +103,7 @@ python -m ai_engineering_lab.advanced_text_generation.agents --model qwen3:8b
 Install llama-cpp-python separately because its native backend can require a hardware-specific build. For a CPU-only Windows setup, the current project documentation provides a prebuilt CPU wheel:
 
 ```bash
-python -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+python -m pip install -e ".[chapter-7-gguf]" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 
 Then run:

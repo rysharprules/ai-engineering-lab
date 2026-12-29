@@ -158,6 +158,9 @@ class LocalChatModel:
         *,
         enable_thinking: bool = False,
         max_new_tokens: int = 180,
+        temperature: float | None = None,
+        top_p: float | None = None,
+        top_k: int = 20,
     ) -> str:
         """Generate a reply using the model's own chat template."""
         prompt_ids = self.tokenizer.apply_chat_template(
@@ -169,10 +172,15 @@ class LocalChatModel:
         ).to(self.device)
 
         sampling = (
-            {"temperature": 0.6, "top_p": 0.95, "top_k": 20}
+            {"temperature": 0.6, "top_p": 0.95}
             if enable_thinking
-            else {"temperature": 0.7, "top_p": 0.8, "top_k": 20}
+            else {"temperature": 0.7, "top_p": 0.8}
         )
+        if temperature is not None:
+            sampling["temperature"] = temperature
+        if top_p is not None:
+            sampling["top_p"] = top_p
+        sampling["top_k"] = top_k
         with self.torch.inference_mode():
             output_ids = self.model.generate(
                 prompt_ids,
@@ -184,6 +192,31 @@ class LocalChatModel:
         new_tokens = output_ids[0, prompt_ids.shape[-1] :]
         response = self.tokenizer.decode(new_tokens, skip_special_tokens=True)
         return extract_final_answer(response)
+
+
+def run_generation(model: LocalChatModel) -> None:
+    """Compare lower and higher temperature with other settings held constant."""
+    messages = [
+        {
+            "role": "user",
+            "content": (
+                "Suggest one imaginative but usable name for an internal "
+                "engineering tool that helps teams understand application "
+                "localisation files. Return only the name."
+            ),
+        }
+    ]
+    for temperature in (0.2, 1.0):
+        print(f"\\n=== Temperature {temperature} (top_p=0.8, top_k=20) ===")
+        print(
+            model.generate(
+                messages,
+                temperature=temperature,
+                top_p=0.8,
+                top_k=20,
+                max_new_tokens=40,
+            )
+        )
 
 
 def run_components(model: LocalChatModel) -> None:
@@ -262,7 +295,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--exercise",
-        choices=("all", "components", "few-shot", "chain", "reasoning"),
+        choices=("all", "generation", "components", "few-shot", "chain", "reasoning"),
         default="all",
         help="Exercise to run (default: all).",
     )
@@ -279,6 +312,7 @@ def main() -> None:
     args = parse_args()
     model = LocalChatModel(args.model)
     exercises: dict[str, Any] = {
+        "generation": run_generation,
         "components": run_components,
         "few-shot": run_few_shot,
         "chain": run_chain,

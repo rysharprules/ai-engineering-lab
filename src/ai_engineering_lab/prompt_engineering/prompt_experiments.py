@@ -148,7 +148,7 @@ class LocalChatModel:
         dtype = torch.float16 if self.device == "cuda" else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(
             model_id,
-            dtype=dtype,
+            torch_dtype=dtype,
         ).to(self.device)
         self.model.eval()
 

@@ -87,7 +87,8 @@ python -m ai_engineering_lab.prompt_engineering.prompt_experiments
 Run one exercise at a time:
 
 ```bash
-python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise generation\npython -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise components
+python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise generation
+python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise components
 python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise few-shot
 python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise chain
 python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise reasoning
@@ -121,7 +122,8 @@ The structured-output exercise also accepts `--model`. Outlines 1.x is used; old
 ## Suggested experiments
 
 1. Run the generation comparison several times. Then change only temperature, top_p or top_k at a time. Avoid changing everything simultaneously.
-2. Change one prompt component at a time.\n3. Change the examples in the few-shot exercise. Try examples that are ambiguous or use different wording.
+2. Change one prompt component at a time.
+3. Change the examples in the few-shot exercise. Try examples that are ambiguous or use different wording.
 4. Change the order of the prompt components. See whether the result changes.
 5. Compare the one-call and chained customer-response approaches. Does the intermediate extraction help, or does it lose useful detail?
 6. Change the arithmetic problem and independently calculate the correct answer.

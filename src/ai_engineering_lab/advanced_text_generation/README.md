@@ -56,7 +56,7 @@ The product price is deliberately fake/static and the exchange rate is supplied 
 
 ## Setup
 
-Complete the [shared setup](../../../README.md#shared-setup). Install the Chapter 7 dependencies:
+Complete the [shared setup](../../../README.md#shared-setup). The Ollama examples in this chapter do not require PyTorch. Install the Chapter 7 dependencies:
 
 ```bash
 python -m pip install -e ".[chapter-7]"

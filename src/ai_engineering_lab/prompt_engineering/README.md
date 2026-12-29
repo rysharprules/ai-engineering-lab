@@ -10,7 +10,11 @@ Chapter 6 is about designing inputs to generative models, controlling how they g
 
 The examples use **Qwen3-0.6B** and Hugging Face Transformers. It is a small model so the exercises remain practical on a CPU laptop as well as an NVIDIA GPU. It is not intended to demonstrate state-of-the-art answer quality.
 
-### 1. Prompt components
+### 1. Controlling generation
+
+Compare lower and higher temperature settings while keeping `top_p` and `top_k` constant. This demonstrates how sampling affects the variety of possible continuations. The comparison is illustrative: the output is stochastic, so repeated runs can differ.
+
+### 2. Prompt components
 
 Compare a basic request to summarise a customer message with a more structured prompt containing:
 
@@ -24,7 +28,7 @@ Compare a basic request to summarise a customer message with a more structured p
 
 The detailed prompt is assembled from separate Python values so you can add, remove or reorder components. Compare the answers and decide which additions actually help.
 
-### 2. In-context learning: zero-shot, one-shot and few-shot
+### 3. In-context learning: zero-shot, one-shot and few-shot
 
 Classify the same piece of customer feedback three times:
 
@@ -34,7 +38,7 @@ Classify the same piece of customer feedback three times:
 
 This demonstrates that examples are part of the input context. They do not update the model's weights; they guide its response for that particular request.
 
-### 3. Prompt chaining
+### 4. Prompt chaining
 
 Compare one request that asks the model to analyse a customer report and write a response with a two-stage workflow:
 
@@ -43,7 +47,7 @@ Compare one request that asks the model to analyse a customer report and write a
 
 The chained version makes the intermediate result visible and gives the second stage a narrower task. It also introduces another model call and another opportunity for errors.
 
-### 4. Reasoning mode
+### 5. Reasoning mode
 
 Qwen3 supports both non-thinking and thinking modes. The example asks the same arithmetic word problem in both modes and compares the final answers.
 
@@ -51,7 +55,7 @@ The thinking-mode response may take longer and use more tokens. The example deli
 
 This is a modern comparison to the chapter's chain-of-thought discussion. Simply appending "think step by step" is not a reliable substitute for a capable reasoning model.
 
-### 5. Output verification: prompted JSON vs constrained JSON
+### 6. Output verification: prompted JSON vs constrained JSON
 
 Run the separate structured-output exercise:
 
@@ -83,7 +87,7 @@ python -m ai_engineering_lab.prompt_engineering.prompt_experiments
 Run one exercise at a time:
 
 ```bash
-python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise components
+python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise generation\npython -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise components
 python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise few-shot
 python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise chain
 python -m ai_engineering_lab.prompt_engineering.prompt_experiments --exercise reasoning
@@ -116,13 +120,13 @@ The structured-output exercise also accepts `--model`. Outlines 1.x is used; old
 
 ## Suggested experiments
 
-1. Change one prompt component at a time. Avoid changing everything simultaneously.
-2. Change the examples in the few-shot exercise. Try examples that are ambiguous or use different wording.
-3. Change the order of the prompt components. See whether the result changes.
-4. Compare the one-call and chained customer-response approaches. Does the intermediate extraction help, or does it lose useful detail?
-5. Change the arithmetic problem and independently calculate the correct answer.
-6. Add a field or permitted value to `SupportTicket`. Run the structured-output comparison again.
-7. Deliberately ask for an invalid category. Observe the difference between a prompt-only request and constrained generation.
+1. Run the generation comparison several times. Then change only temperature, top_p or top_k at a time. Avoid changing everything simultaneously.
+2. Change one prompt component at a time.\n3. Change the examples in the few-shot exercise. Try examples that are ambiguous or use different wording.
+4. Change the order of the prompt components. See whether the result changes.
+5. Compare the one-call and chained customer-response approaches. Does the intermediate extraction help, or does it lose useful detail?
+6. Change the arithmetic problem and independently calculate the correct answer.
+7. Add a field or permitted value to `SupportTicket`. Run the structured-output comparison again.
+8. Deliberately ask for an invalid category. Observe the difference between a prompt-only request and constrained generation.
 
 ## What to learn
 
